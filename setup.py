@@ -1,7 +1,7 @@
 from setuptools import setup, find_packages
 import sys, os
 
-version = '0.3'
+version = '0.4'
 
 setup(name='ninfo-plugin-httptitle',
     version=version,
@@ -17,11 +17,11 @@ setup(name='ninfo-plugin-httptitle',
     install_requires=[
         "ninfo>=0.6.1",
         "requests>=2.0.0",
-        "BeautifulSoup>=3.0.0",
+        "beautifulsoup4",
     ],
     entry_points = {
         'ninfo.plugin': [
             'httptitle    =   ninfo_plugin_httptitle'
         ]
     }
-) 
+)
