@@ -1,3 +1,0 @@
-[ninfo.plugin]
-httptitle = ninfo_plugin_httptitle
-
