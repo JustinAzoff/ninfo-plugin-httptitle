@@ -31,7 +31,7 @@ class httptitle_plug(PluginBase):
             try :
                 title = self.get_title_from_url("{0}://{1}".format(scheme, arg))
                 return title
-            except Exception, e:
+            except Exception as e:
                 pass
 
     def get_info(self, arg):
@@ -40,6 +40,6 @@ class httptitle_plug(PluginBase):
         if title:
             result['title'] = title.strip()
         return result
-            
+
 
 plugin_class = httptitle_plug
