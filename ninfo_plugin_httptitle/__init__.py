@@ -1,4 +1,4 @@
-from BeautifulSoup import BeautifulSoup
+from bs4 import BeautifulSoup
 from ninfo import PluginBase
 import requests
 
@@ -17,7 +17,7 @@ class httptitle_plug(PluginBase):
 
     def get_title_from_url(self, url):
         resp = requests.get(url, verify=False, timeout=2)
-        return BeautifulSoup(resp.content).title.string
+        return BeautifulSoup(resp.content, 'html.parser').title.string
 
     def get_title(self, arg):
         if arg.startswith('http'):
@@ -31,7 +31,7 @@ class httptitle_plug(PluginBase):
             try :
                 title = self.get_title_from_url("{0}://{1}".format(scheme, arg))
                 return title
-            except Exception, e:
+            except Exception as e:
                 pass
 
     def get_info(self, arg):
@@ -40,6 +40,6 @@ class httptitle_plug(PluginBase):
         if title:
             result['title'] = title.strip()
         return result
-            
+
 
 plugin_class = httptitle_plug
